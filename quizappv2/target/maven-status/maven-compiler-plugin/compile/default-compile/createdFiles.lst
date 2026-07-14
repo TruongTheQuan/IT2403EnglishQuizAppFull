@@ -6,14 +6,17 @@ com\dht\utils\MyStageSingleton.class
 com\dht\utils\themes\ThemeManager.class
 com\dht\utils\MyAlertSingleton.class
 com\dht\services\questions\QuestionServices.class
+com\dht\quizappv2\PracticeController.class
 com\dht\quizappv2\SecondaryController.class
 com\dht\services\questions\UpdateQuestionServices.class
 com\dht\utils\themes\ThemesAbstractFactory.class
 module-info.class
 com\dht\utils\themes\ThemeTypes.class
+com\dht\services\questions\QuestionServicesDecorator.class
 com\dht\utils\themes\LightFactory.class
 com\dht\pojo\QuestionQueryBuilder.class
 com\dht\utils\themes\ThemeTypes$1.class
+com\dht\services\questions\ChoiceServices.class
 com\dht\utils\themes\DefaultFactory.class
 com\dht\pojo\Question.class
 com\dht\pojo\Level.class
@@ -22,7 +25,9 @@ com\dht\services\LevelServices.class
 com\dht\services\CategoryServices.class
 com\dht\quizappv2\App.class
 com\dht\quizappv2\QuestionsController.class
+com\dht\services\QueryServiceBase.class
 com\dht\utils\themes\ThemeTypes$3.class
 com\dht\utils\themes\DarkFactory.class
 com\dht\pojo\Question$QuestionBuilder.class
+com\dht\services\questions\QuestionServicesBase.class
 com\dht\utils\MyConnSingleton.class

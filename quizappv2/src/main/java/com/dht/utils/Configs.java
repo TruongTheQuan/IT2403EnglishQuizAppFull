@@ -18,4 +18,6 @@ public class Configs {
     public static final LevelServices lvlService = new LevelServices();
     public static final QuestionServices questionService = new QuestionServices();
     public static final  UpdateQuestionServices uQuestionService = new UpdateQuestionServices();
+    public static final String CATE_KEY = "categories";
+    public static final String LVL_KEY = "levels";
 }

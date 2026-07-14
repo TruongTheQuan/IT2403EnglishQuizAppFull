@@ -9,6 +9,7 @@ import com.dht.pojo.Choice;
 import com.dht.pojo.Level;
 import com.dht.pojo.Question;
 import com.dht.pojo.QuestionQueryBuilder;
+import com.dht.services.FlyweightFactory;
 import com.dht.utils.Configs;
 import com.dht.utils.MyAlertSingleton;
 import java.net.URL;
@@ -58,13 +59,11 @@ public class QuestionsController implements Initializable {
      */
     @Override
     public void initialize(URL url, ResourceBundle rb) {
-        this.loadColumns();
-        this.loadTableQuestions();
+//        this.loadColumns();
+//        this.loadTableQuestions();
         try {
-            this.cbCates.setItems(FXCollections.observableList(Configs.cateService.getCates()));
-            this.cbLevels.setItems(FXCollections.observableList(Configs.lvlService.getLevels()));
-            this.cbSearchCates.setItems(FXCollections.observableList(Configs.cateService.getCates()));
-            this.cbSearchLevels.setItems(FXCollections.observableList(Configs.lvlService.getLevels()));
+            this.cbSearchCates.setItems(FXCollections.observableList(FlyweightFactory.getData(Configs.cateService, Configs.CATE_KEY)));
+            this.cbSearchLevels.setItems(FXCollections.observableList(FlyweightFactory.getData(Configs.lvlService, Configs.LVL_KEY)));
         } catch (SQLException ex) {
             System.err.println(ex.getMessage());
         }
@@ -141,7 +140,7 @@ public class QuestionsController implements Initializable {
                                                     .widthLevel(this.cbSearchLevels.getSelectionModel().getSelectedItem());
             Configs.questionService.setQuery(query);
             
-            this.tvQuestions.setItems(FXCollections.observableList(Configs.questionService.getQuestions()));
+            this.tvQuestions.setItems(FXCollections.observableList(Configs.questionService.list()));
         } catch (SQLException ex) {
             Logger.getLogger(QuestionsController.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
         }

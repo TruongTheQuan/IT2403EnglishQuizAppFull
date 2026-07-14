@@ -57,8 +57,8 @@ public class PracticeController implements Initializable {
     @Override
     public void initialize(URL url, ResourceBundle rb) {
         try {
-            this.cbSearchCates.setItems(FXCollections.observableList(Configs.cateService.getCates()));
-            this.cbSearchLevels.setItems(FXCollections.observableList(Configs.lvlService.getLevels()));
+            this.cbSearchCates.setItems(FXCollections.observableList(Configs.cateService.list()));
+            this.cbSearchLevels.setItems(FXCollections.observableList(Configs.lvlService.list()));
         } catch (SQLException ex) {
             System.err.println(ex.getMessage());
         }
@@ -72,7 +72,7 @@ public class PracticeController implements Initializable {
         Configs.questionService.setQuery(b);
 
         try {
-            this.questions = new QuestionServicesDecorator(Configs.questionService).getQuestions();
+            this.questions = new QuestionServicesDecorator(Configs.questionService).list();
             this.loadQuestion(1);
         } catch (SQLException ex) {
             Logger.getLogger(PracticeController.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
