@@ -59,25 +59,24 @@ public class QuestionsController implements Initializable {
     @Override
     public void initialize(URL url, ResourceBundle rb) {
         this.loadColumns();
-        this.loadTableQuestion();
+        this.loadTableQuestions();
         try {
             this.cbCates.setItems(FXCollections.observableList(Configs.cateService.getCates()));
             this.cbLevels.setItems(FXCollections.observableList(Configs.lvlService.getLevels()));
             this.cbSearchCates.setItems(FXCollections.observableList(Configs.cateService.getCates()));
             this.cbSearchLevels.setItems(FXCollections.observableList(Configs.lvlService.getLevels()));
-//          this.tvQuestions.setItems(FXCollections.observableList(Configs.questionService.getQuestions(null, null, null)));
         } catch (SQLException ex) {
             System.err.println(ex.getMessage());
         }
         
-        this.txtSearchText.textProperty().addListener(e -> 
-            {this.loadTableQuestion();
+        this.txtSearchText.textProperty().addListener(e -> {
+            this.loadTableQuestions();
         });
-        this.cbSearchCates.getSelectionModel().selectedItemProperty().addListener(e -> 
-            {this.loadTableQuestion();
+        this.cbSearchCates.getSelectionModel().selectedItemProperty().addListener(e -> {
+            this.loadTableQuestions();
         });
-        this.cbSearchLevels.getSelectionModel().selectedItemProperty().addListener(e -> 
-            {this.loadTableQuestion();
+        this.cbSearchLevels.getSelectionModel().selectedItemProperty().addListener(e -> {
+            this.loadTableQuestions();
         });
     }    
     
@@ -135,25 +134,16 @@ public class QuestionsController implements Initializable {
         }
     }
     
-    public void loadTableQuestion () {
+    private void loadTableQuestions() {
         try {
-            QuestionQueryBuilder query = (QuestionQueryBuilder) new QuestionQueryBuilder().widthKeyworks(this.txtSearchText.getText())
-                    .widthCategory(this.cbSearchCates.getSelectionModel().getSelectedItem())
-                    .widthLevel(this.cbSearchLevels.getSelectionModel().getSelectedItem())
-                    .build();
-                    
+            QuestionQueryBuilder query = new QuestionQueryBuilder().widthKeywords(this.txtSearchText.getText())
+                                                    .widthCategory(this.cbSearchCates.getSelectionModel().getSelectedItem())
+                                                    .widthLevel(this.cbSearchLevels.getSelectionModel().getSelectedItem());
+            Configs.questionService.setQuery(query);
             
-            this.tvQuestions.setItems(FXCollections.observableArrayList(Configs.questionService.getQuestions(
-                    this.txtSearchText.getText(),
-                    this.cbSearchCates.getSelectionModel().getSelectedItem(),
-                    this.cbSearchLevels.getSelectionModel().getSelectedItem())));
+            this.tvQuestions.setItems(FXCollections.observableList(Configs.questionService.getQuestions()));
         } catch (SQLException ex) {
             Logger.getLogger(QuestionsController.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
         }
     }
-            
-    public void searchQuestion(ActionEvent e) {
-        
-    }
-    
 }
